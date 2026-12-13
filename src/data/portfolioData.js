@@ -1,0 +1,179 @@
+/**
+ * Centralized Portfolio Configuration for MUTHUSELVAN
+ * Update any field below to customize the entire website.
+ */
+export const portfolioData = {
+  personal: {
+    name: 'MUTHUSELVAN',
+    initials: 'MS',
+    role: 'Software Developer Trainee',
+    roles: [
+      'Full-Stack Developer',
+      'Vue.js & React Developer',
+      'Golang Backend Developer',
+    ],
+    headline: 'Turning complex ideas into fast, reliable web products.',
+    summary:
+      'I am a B.E CSE graduate working as a Software Developer Trainee at Flattrade Broking Pvt. Ltd. in Chennai, where I build trading software with Vue.js, Golang, REST APIs, MariaDB, and MySQL — alongside personal full-stack projects in React and Node.js.',
+    availability: 'Available for Software Developer Roles',
+    location: 'Chennai, Tamil Nadu',
+    email: 'm.muthuselvan.cse.sjcet@gmail.com',
+    phone: '9361885858',
+    resumeUrl: '#contact',
+  },
+
+  socials: [
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/muthuselvan-m/',
+      icon: 'linkedin',
+    },
+    {
+      label: 'GitHub',
+      href: 'https://github.com/muthuselvan19',
+      icon: 'github',
+    },
+    {
+      label: 'Email',
+      href: 'mailto:m.muthuselvan.cse.sjcet@gmail.com',
+      icon: 'mail',
+    },
+  ],
+
+  highlights: [
+    { value: 'Vue & React', label: 'Modern Frontend Craft' },
+    { value: 'Golang & Node', label: 'Backend & REST APIs' },
+    { value: 'SQL & MongoDB', label: 'MariaDB · MySQL · MongoDB' },
+  ],
+
+  about: {
+    title: 'A builder who ships clean interfaces and dependable backends.',
+    paragraphs: [
+      "I'm MUTHUSELVAN, a B.E Computer Science and Engineering graduate based in Chennai, Tamil Nadu, currently working as a Software Developer Trainee at Flattrade Broking Pvt. Ltd.",
+      'In my day-to-day work, I develop trading software solutions with Vue.js, Golang, REST APIs, MariaDB, and MySQL. Outside work, I also build projects using React, Node.js, and MongoDB.',
+    ],
+    pillars: [
+      {
+        title: 'User-First Frontends',
+        description: 'Crafting smooth, mobile-friendly experiences in Vue.js and React.',
+        tags: ['Vue.js', 'React', 'CSS3'],
+      },
+      {
+        title: 'Scalable APIs',
+        description: 'Engineering clean, fast REST APIs in Golang and Node.js.',
+        tags: ['Golang', 'Node.js', 'REST APIs'],
+      },
+      {
+        title: 'Solid Data Modeling',
+        description: 'Structuring reliable schemas and queries across MariaDB, MySQL, and MongoDB.',
+        tags: ['MariaDB', 'MySQL', 'MongoDB'],
+      },
+      {
+        title: 'Ownership & Growth',
+        description: 'Quick to learn new stacks, debug issues, and deliver features with a team.',
+        tags: ['Flattrade', 'B.E CSE'],
+      },
+    ],
+  },
+
+  skillGroups: [
+    {
+      id: 'frontend',
+      category: 'Frontend Engineering',
+      summary: 'Responsive, interactive UI across modern frameworks',
+      items: [
+        { name: 'Vue.js', level: 'Frontend', detail: 'Production UI development at Flattrade & Bus Booking App' },
+        { name: 'React.js', level: 'Frontend', detail: 'Modular SPA architecture used in Food Booking App & this portfolio' },
+        { name: 'JavaScript (ES6+)', level: 'Core', detail: 'Async logic, state management, and clean browser APIs' },
+        { name: 'HTML5 & CSS3', level: 'Core', detail: 'Semantic layouts, Flexbox/Grid, and responsive styling' },
+        { name: 'Responsive UI Design', level: 'Core', detail: 'Consistent experience across mobile, tablet, and desktop' },
+      ],
+    },
+    {
+      id: 'backend',
+      category: 'Backend & Databases',
+      summary: 'High-speed APIs and relational & NoSQL data persistence',
+      items: [
+        { name: 'Golang (Go)', level: 'Core Backend', detail: 'High-performance backend services and APIs at Flattrade & Bus Booking App' },
+        { name: 'Node.js', level: 'Backend', detail: 'Server-side API development used in Food Booking App' },
+        { name: 'REST APIs', level: 'Production', detail: 'Structured endpoint design, validation, and JSON integration' },
+        { name: 'MariaDB', level: 'SQL', detail: 'Relational schema design and query optimization' },
+        { name: 'MySQL', level: 'SQL', detail: 'Transactional queries, joins, and structured data management' },
+        { name: 'MongoDB', level: 'NoSQL', detail: 'Flexible document schemas and collection queries' },
+      ],
+    },
+    {
+      id: 'tools',
+      category: 'CS & Workflow',
+      summary: 'Strong B.E CSE fundamentals and shipping habits',
+      items: [
+        { name: 'Data Structures & OOP', level: 'B.E CSE', detail: 'Strong algorithmic and object-oriented engineering foundation' },
+        { name: 'Git & GitHub', level: 'Workflow', detail: 'Version control, branching, and clean commit history' },
+        { name: 'Postman & API Testing', level: 'Tooling', detail: 'Endpoint verification, payload debugging, and API contracts' },
+        { name: 'Debugging & Performance', level: 'Practice', detail: 'Troubleshooting full-stack bugs across UI, API, and DB layers' },
+      ],
+    },
+  ],
+
+  projects: [
+    {
+      id: 'bus-booking-app',
+      title: 'Bus Booking App',
+      icon: 'bus',
+      description:
+        'A full-stack bus ticket booking application supporting route search, schedule viewing, seat selection, and booking management with a Vue.js frontend and Golang REST APIs.',
+      tech: ['Vue.js', 'Golang'],
+      highlights: [
+        'Frontend: Vue.js reactive UI',
+        'Backend: Golang REST APIs',
+      ],
+      repoUrl: '', // TODO: Add Bus Booking App GitHub repo URL later
+      accent: 'indigo',
+    },
+    {
+      id: 'food-booking-app',
+      title: 'Food Booking App',
+      icon: 'food',
+      description:
+        'A full-stack food ordering web application allowing users to browse menus, filter dishes, manage their cart, and place orders through React and a Node.js backend.',
+      tech: ['React', 'Node.js'],
+      highlights: [
+        'Frontend: React component UI',
+        'Backend: Node.js REST APIs',
+      ],
+      repoUrl: '', // TODO: Add Food Booking App GitHub repo URL later
+      accent: 'emerald',
+    },
+  ],
+
+  experience: [
+    {
+      id: 'flattrade',
+      type: 'work',
+      period: 'June 2026 — Present',
+      badge: 'Current Role',
+      role: 'Software Developer Trainee',
+      organization: 'Flattrade Broking Pvt. Ltd.',
+      location: 'Chennai, Tamil Nadu',
+      points: [
+        'Developing trading software solutions and responsive web interfaces using Vue.js.',
+        'Building reliable core backend services and REST APIs using Golang.',
+        'Working with MariaDB and MySQL databases for structured application data and API integration.',
+      ],
+      tags: ['Vue.js', 'Golang', 'REST APIs', 'MariaDB', 'MySQL'],
+    },
+    {
+      id: 'sjcet',
+      type: 'education',
+      period: 'Degree',
+      badge: 'Education',
+      role: 'B.E. in Computer Science and Engineering (CSE)',
+      organization: "St. Joseph's College of Engineering and Technology",
+      location: 'Thanjavur, Tamil Nadu',
+      points: [
+        'Graduated in Computer Science and Engineering with strong foundations in algorithms, OOP, and databases.',
+      ],
+      tags: ['B.E CSE', 'Data Structures', 'OOP', 'Databases'],
+    },
+  ],
+};
