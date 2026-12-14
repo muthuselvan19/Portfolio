@@ -6,6 +6,7 @@ import { About } from './components/About';
 import { Skills } from './components/Skills';
 import { Projects } from './components/Projects';
 import { Experience } from './components/Experience';
+import { Resume } from './components/Resume';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import {
@@ -15,7 +16,7 @@ import {
   useScrollProgress,
 } from './hooks/usePortfolioEffects';
 
-const SECTION_IDS = ['about', 'skills', 'projects', 'experience', 'contact'];
+const SECTION_IDS = ['about', 'skills', 'projects', 'experience', 'resume', 'contact'];
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
@@ -69,6 +70,7 @@ export default function App() {
         <Skills skillGroups={portfolioData.skillGroups} />
         <Projects projects={portfolioData.projects} />
         <Experience items={portfolioData.experience} />
+        <Resume personal={portfolioData.personal} resume={portfolioData.resume} />
         <Contact personal={portfolioData.personal} socials={portfolioData.socials} />
       </main>
 

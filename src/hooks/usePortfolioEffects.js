@@ -116,7 +116,7 @@ export function useRotatingText(items, intervalMs = 2800) {
 }
 
 const DEFAULT_SPOTLIGHT_SELECTOR =
-  '.project-card, .pillar-card, .skill-group, .stat-card, .timeline-item, .contact-card, .about-copy, .dev-window, .contact-form';
+  '.project-card, .pillar-card, .skill-group, .stat-card, .timeline-item, .resume-showcase, .contact-card, .about-copy, .dev-window, .contact-form';
 
 export function useCardSpotlight(selector = DEFAULT_SPOTLIGHT_SELECTOR) {
   useEffect(() => {

@@ -1,6 +1,6 @@
 # MUTHUSELVAN — Developer Portfolio
 
-Personal portfolio website for **MUTHUSELVAN** (B.E CSE · Software Developer Trainee at Flattrade Broking Pvt. Ltd., Chennai, Tamil Nadu), built with **React** and **Vite**.
+Personal portfolio website for **MUTHUSELVAN** (B.E CSE · Software Developer at Flattrade Broking Pvt. Ltd., Chennai, Tamil Nadu), built with **React** and **Vite**.
 
 ## Built With
 

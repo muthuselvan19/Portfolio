@@ -1,4 +1,4 @@
-import { ArrowUp, Phone } from 'lucide-react';
+import { ArrowUp, FileText, Phone } from 'lucide-react';
 import { SocialLinks } from './SocialIcon';
 import { scrollToSection } from '../hooks/usePortfolioEffects';
 
@@ -7,6 +7,7 @@ const FOOTER_LINKS = [
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
+  { id: 'resume', label: 'Resume' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -28,7 +29,7 @@ export function Footer({ personal, socials }) {
               <span>{personal.name}</span>
             </a>
             <p className="footer-tagline">
-              B.E CSE · Software Developer Trainee at Flattrade Broking Pvt. Ltd. · {personal.location}
+              B.E CSE · Software Developer at Flattrade Broking Pvt. Ltd. · {personal.location}
             </p>
             <div className="footer-status">
               <span className="status-dot" aria-hidden="true" />
@@ -62,6 +63,16 @@ export function Footer({ personal, socials }) {
                 title={`+91 ${personal.phone}`}
               >
                 <Phone size={17} />
+              </a>
+              <a
+                href={personal.resumeUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="icon-btn"
+                aria-label="View resume PDF"
+                title="View Resume"
+              >
+                <FileText size={17} />
               </a>
             </SocialLinks>
 

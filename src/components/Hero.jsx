@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, FileText, Mail } from 'lucide-react';
 import { SocialLinks } from './SocialIcon';
 import { scrollToSection, useCardTilt, useRotatingText } from '../hooks/usePortfolioEffects';
 
@@ -48,6 +48,16 @@ export function Hero({ personal, socials, highlights }) {
               Explore Projects
               <ArrowRight size={17} />
             </button>
+
+            <a
+              href={personal.resumeUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="btn btn-secondary"
+            >
+              <FileText size={17} />
+              Resume
+            </a>
 
             <a href={`mailto:${personal.email}`} className="btn btn-secondary">
               <Mail size={17} />
@@ -113,7 +123,7 @@ export function Hero({ personal, socials, highlights }) {
                     {'{\n'}
                     {'  '}
                     <span className="code-key">&quot;role&quot;</span>:{' '}
-                    <span className="code-str">&quot;Software Developer Trainee&quot;</span>,{'\n'}
+                    <span className="code-str">&quot;Software Developer&quot;</span>,{'\n'}
                     {'  '}
                     <span className="code-key">&quot;company&quot;</span>:{' '}
                     <span className="code-str">&quot;Flattrade Broking Pvt. Ltd.&quot;</span>,{'\n'}

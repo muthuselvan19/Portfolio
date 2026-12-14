@@ -6,7 +6,7 @@ export const portfolioData = {
   personal: {
     name: 'MUTHUSELVAN',
     initials: 'MS',
-    role: 'Software Developer Trainee',
+    role: 'Software Developer',
     roles: [
       'Full-Stack Developer',
       'Vue.js & React Developer',
@@ -14,12 +14,13 @@ export const portfolioData = {
     ],
     headline: 'Turning complex ideas into fast, reliable web products.',
     summary:
-      'I am a B.E CSE graduate working as a Software Developer Trainee at Flattrade Broking Pvt. Ltd. in Chennai, where I build trading software with Vue.js, Golang, REST APIs, MariaDB, and MySQL — alongside personal full-stack projects in React and Node.js.',
+      'I am a B.E CSE graduate working as a Software Developer at Flattrade Broking Pvt. Ltd. in Chennai, where I build trading software with Vue.js, Golang, REST APIs, MariaDB, and MySQL — alongside personal full-stack projects in React and Node.js.',
     availability: 'Available for Software Developer Roles',
     location: 'Chennai, Tamil Nadu',
     email: 'm.muthuselvan.cse.sjcet@gmail.com',
     phone: '9361885858',
-    resumeUrl: '#contact',
+    resumeFileName: 'MUTHUSELVAN_BE(CSE)_Software_Developer.pdf',
+    resumeUrl: `${import.meta.env.BASE_URL}MUTHUSELVAN_BE(CSE)_Software_Developer.pdf`,
   },
 
   socials: [
@@ -46,10 +47,24 @@ export const portfolioData = {
     { value: 'SQL & MongoDB', label: 'MariaDB · MySQL · MongoDB' },
   ],
 
+  resume: {
+    badge: 'ATS-Ready CV · Updated',
+    headline: 'Software Developer at Flattrade Broking Pvt. Ltd. · Full-Stack (Golang, Vue.js, React, Node.js)',
+    experience: 'Flattrade Broking Pvt. Ltd. (June 2026 – Present)',
+    education: ['B.E. CSE (2022 – 2026)', 'CGPA: 7.3 / 10'],
+    coreStack: 'Golang · Vue.js · React.js · Node.js · REST APIs',
+    databases: 'MariaDB · MySQL · MongoDB · GitHub · Postman',
+    highlights: [
+      'Builds production trading software interfaces in Vue.js integrated with Golang REST APIs.',
+      'Designs relational and document schemas across MariaDB, MySQL, and MongoDB.',
+      'Delivered end-to-end Bus Ticket Booking and Food Ordering platforms.',
+    ],
+  },
+
   about: {
     title: 'A builder who ships clean interfaces and dependable backends.',
     paragraphs: [
-      "I'm MUTHUSELVAN, a B.E Computer Science and Engineering graduate based in Chennai, Tamil Nadu, currently working as a Software Developer Trainee at Flattrade Broking Pvt. Ltd.",
+      "I'm MUTHUSELVAN, a B.E Computer Science and Engineering graduate based in Chennai, Tamil Nadu, currently working as a Software Developer at Flattrade Broking Pvt. Ltd.",
       'In my day-to-day work, I develop trading software solutions with Vue.js, Golang, REST APIs, MariaDB, and MySQL. Outside work, I also build projects using React, Node.js, and MongoDB.',
     ],
     pillars: [
@@ -152,7 +167,7 @@ export const portfolioData = {
       type: 'work',
       period: 'June 2026 — Present',
       badge: 'Current Role',
-      role: 'Software Developer Trainee',
+      role: 'Software Developer',
       organization: 'Flattrade Broking Pvt. Ltd.',
       location: 'Chennai, Tamil Nadu',
       points: [
@@ -165,15 +180,29 @@ export const portfolioData = {
     {
       id: 'sjcet',
       type: 'education',
-      period: 'Degree',
+      period: '2022 – 2026',
       badge: 'Education',
       role: 'B.E. in Computer Science and Engineering (CSE)',
       organization: "St. Joseph's College of Engineering and Technology",
       location: 'Thanjavur, Tamil Nadu',
       points: [
         'Graduated in Computer Science and Engineering with strong foundations in algorithms, OOP, and databases.',
+        'CGPA: 7.3 / 10',
       ],
       tags: ['B.E CSE', 'Data Structures', 'OOP', 'Databases'],
+    },
+    {
+      id: 'hsc',
+      type: 'education',
+      period: '2020 – 2022',
+      badge: 'Education',
+      role: 'Higher Secondary Certificate (HSC)',
+      organization: 'Bana Durai Higher Secondary School',
+      location: 'Kumbakonam, Tamil Nadu',
+      points: [
+        'Percentage: 69.17%',
+      ],
+      tags: ['HSC', '2020 – 2022', '69.17%'],
     },
   ],
 };

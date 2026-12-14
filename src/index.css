@@ -1270,6 +1270,8 @@ textarea {
   display: flex;
   align-items: flex-start;
   gap: 14px;
+  flex: 1 1 280px;
+  min-width: 0;
 }
 
 .timeline-icon {
@@ -1304,6 +1306,8 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  flex-shrink: 0;
+  white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   padding: 5px 12px;
@@ -1369,6 +1373,336 @@ textarea {
   margin-top: 18px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   Resume Showcase & Preview Modal
+   ========================================================================== */
+.resume-showcase {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+  align-items: center;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.resume-showcase:hover {
+  border-color: var(--accent-bright);
+  box-shadow: var(--shadow-lg);
+}
+
+.resume-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.resume-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.resume-identity h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.resume-identity p {
+  margin: 0 0 20px;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+}
+
+.resume-snapshot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.resume-snapshot-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.resume-snapshot-item:hover {
+  border-color: var(--accent-bright);
+  transform: translateY(-2px);
+}
+
+.resume-snapshot-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+  flex-shrink: 0;
+}
+
+.resume-snapshot-label {
+  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.resume-snapshot-value {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.resume-snapshot-sub {
+  margin-top: 3px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.resume-highlights {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+  font-size: 0.91rem;
+  color: var(--text-secondary);
+}
+
+.resume-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.resume-sheet-preview {
+  position: relative;
+  text-align: left;
+  padding: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.resume-sheet-preview:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-bright);
+  box-shadow: 0 18px 42px var(--accent-glow);
+}
+
+.resume-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 14px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.resume-sheet-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--text-secondary);
+  min-width: 0;
+}
+
+.resume-sheet-title-row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resume-sheet-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+  flex-shrink: 0;
+}
+
+.resume-sheet-body {
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.resume-sheet-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.resume-sheet-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.resume-sheet-section {
+  display: grid;
+  gap: 3px;
+}
+
+.resume-sheet-heading {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-bright);
+}
+
+.resume-sheet-line {
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+}
+
+.resume-sheet-line.strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.resume-sheet-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(7, 9, 14, 0.45);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.resume-sheet-preview:hover .resume-sheet-overlay,
+.resume-sheet-preview:focus-visible .resume-sheet-overlay {
+  opacity: 1;
+}
+
+.resume-sheet-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--accent), #4f46e5 55%, #0ea5e9);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 10px 26px var(--accent-glow);
+}
+
+.resume-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(7, 9, 14, 0.76);
+  backdrop-filter: blur(8px);
+}
+
+.resume-modal {
+  width: min(960px, 100%);
+  height: min(86vh, 860px);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.resume-modal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-card-solid);
+}
+
+.resume-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  min-width: 0;
+}
+
+.resume-modal-title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resume-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.resume-modal-btn {
+  padding: 8px 13px;
+  font-size: 0.84rem;
+}
+
+.resume-modal-frame {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: #ffffff;
 }
 
 /* ==========================================================================
@@ -1622,6 +1956,7 @@ textarea {
   .skill-group,
   .stat-card,
   .timeline-item,
+  .resume-showcase,
   .contact-card,
   .about-copy,
   .dev-window,
@@ -1636,6 +1971,7 @@ textarea {
   .skill-group,
   .stat-card,
   .timeline-item,
+  .resume-showcase,
   .contact-card,
   .about-copy,
   .dev-window,
@@ -1661,6 +1997,7 @@ textarea {
   .skill-group,
   .stat-card,
   .timeline-item,
+  .resume-showcase,
   .contact-card,
   .about-copy,
   .dev-window,
@@ -1807,6 +2144,7 @@ textarea {
 @media (max-width: 980px) {
   .hero-grid,
   .about-grid,
+  .resume-showcase,
   .contact-grid,
   .projects-grid,
   .skills-grid,
@@ -1859,8 +2197,21 @@ textarea {
 
   .stats-strip,
   .pillars-grid,
+  .resume-snapshot-grid,
   .form-row {
     grid-template-columns: 1fr;
+  }
+
+  .resume-showcase {
+    padding: 20px;
+  }
+
+  .resume-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .resume-modal-title {
+    display: none;
   }
 
   .hero-cta-row .btn {

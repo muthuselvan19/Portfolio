@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, CheckCircle2, Copy, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { Check, CheckCircle2, Copy, Download, FileText, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { SocialLinks } from './SocialIcon';
 import { useReveal } from '../hooks/usePortfolioEffects';
 
@@ -31,10 +31,10 @@ export function Contact({ personal, socials }) {
   };
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section section-tinted">
       <div ref={ref} className={`container reveal ${isVisible ? 'is-visible' : ''}`}>
         <div className="section-header">
-          <span className="section-eyebrow">05 / Get In Touch</span>
+          <span className="section-eyebrow">06 / Get In Touch</span>
           <h2 className="section-title">Let&apos;s Work Together</h2>
           <p className="section-subtitle">
             I&apos;m available for Software Developer opportunities. Reach me out directly if you&apos;d like to discuss a role on your team.
@@ -109,6 +109,35 @@ export function Contact({ personal, socials }) {
                   <div className="contact-value">{personal.location}</div>
                 </div>
               </div>
+            </div>
+
+            <div className="contact-card">
+              <div className="contact-card-left">
+                <div className="contact-icon">
+                  <FileText size={19} />
+                </div>
+                <div>
+                  <div className="contact-label">Resume</div>
+                  <a
+                    href={personal.resumeUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="contact-value"
+                  >
+                    View Resume (PDF)
+                  </a>
+                </div>
+              </div>
+
+              <a
+                href={personal.resumeUrl}
+                download={personal.resumeFileName}
+                className="icon-btn"
+                aria-label="Download resume PDF"
+                title="Download resume PDF"
+              >
+                <Download size={17} />
+              </a>
             </div>
 
             <div className="contact-card">
