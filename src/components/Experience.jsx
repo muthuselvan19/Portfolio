@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Briefcase, Building2, CheckCircle2, GraduationCap, MapPin } from 'lucide-react';
-import { useReveal } from '../hooks/usePortfolioEffects';
+import { useReveal, useTimelineProgress } from '../hooks/usePortfolioEffects';
 
 const FILTERS = [
   { id: 'all', label: 'All' },
@@ -10,11 +10,14 @@ const FILTERS = [
 
 export function Experience({ items }) {
   const [filter, setFilter] = useState('all');
-  const [activeId, setActiveId] = useState(items[0]?.id || '');
+  const [activeId, setActiveId] = useState('');
   const [ref, isVisible] = useReveal();
+  const timelineRef = useRef(null);
 
   const visibleItems =
     filter === 'all' ? items : items.filter((item) => item.type === filter);
+
+  useTimelineProgress(timelineRef, visibleItems.length);
 
   return (
     <section id="experience" className="section section-tinted">
@@ -44,7 +47,8 @@ export function Experience({ items }) {
           </div>
         </div>
 
-        <div className="timeline">
+        <div ref={timelineRef} className="timeline">
+          <div className="timeline-progress-line" aria-hidden="true" />
           {visibleItems.map((item) => {
             const isWork = item.type === 'work';
             const isActive = activeId === item.id;
@@ -54,7 +58,7 @@ export function Experience({ items }) {
               <article
                 key={item.id}
                 className={`timeline-item ${isActive ? 'is-active' : ''}`}
-                onClick={() => setActiveId(item.id)}
+                onClick={() => setActiveId((prev) => (prev === item.id ? '' : item.id))}
               >
                 <span
                   className={`timeline-dot ${isWork ? 'is-live' : ''}`}

@@ -11,7 +11,16 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export function Navbar({ name, initials, theme, activeSection, scrollProgress, onToggleTheme }) {
+export function Navbar({
+  name,
+  role,
+  initials,
+  theme,
+  activeSection,
+  isScrolled,
+  showRole,
+  onToggleTheme,
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const handleNavigate = (id, event) => {
@@ -22,10 +31,10 @@ export function Navbar({ name, initials, theme, activeSection, scrollProgress, o
   return (
     <>
       <div className="scroll-progress-track" aria-hidden="true">
-        <div className="scroll-progress-bar" style={{ width: `${scrollProgress}%` }} />
+        <div className="scroll-progress-bar" />
       </div>
 
-      <header className="navbar">
+      <header className={`navbar ${isScrolled ? 'is-scrolled' : ''}`}>
         <div className="container navbar-inner">
           <a
             href="/"
@@ -34,7 +43,10 @@ export function Navbar({ name, initials, theme, activeSection, scrollProgress, o
             onClick={(e) => handleNavigate('top', e)}
           >
             <span className="brand-mark">{initials}</span>
-            <span>{name}</span>
+            <span className="brand-text">
+              <span className="brand-name">{name}</span>
+              <span className={`brand-role ${showRole ? 'is-visible' : ''}`}>{role}</span>
+            </span>
           </a>
 
           <nav className="nav-links" aria-label="Primary navigation">
@@ -66,7 +78,7 @@ export function Navbar({ name, initials, theme, activeSection, scrollProgress, o
               className="btn btn-primary nav-cta-desktop"
               onClick={(e) => handleNavigate('contact', e)}
             >
-              Hire Me
+              Open to Hire
             </button>
 
             <button
@@ -99,7 +111,7 @@ export function Navbar({ name, initials, theme, activeSection, scrollProgress, o
               style={{ marginTop: '8px' }}
               onClick={(e) => handleNavigate('contact', e)}
             >
-              Hire Me
+              Open to Hire
             </button>
           </nav>
         )}

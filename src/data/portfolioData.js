@@ -8,9 +8,9 @@ export const portfolioData = {
     initials: 'MS',
     role: 'Software Developer',
     roles: [
-      'Full-Stack Developer',
-      'Vue.js & React Developer',
-      'Golang Backend Developer',
+      'Full Stack Developer',
+      'Golang Developer',
+      'Backend Developer'
     ],
     headline: 'Turning complex ideas into fast, reliable web products.',
     summary:
@@ -41,12 +41,6 @@ export const portfolioData = {
     },
   ],
 
-  highlights: [
-    { value: 'Vue & React', label: 'Modern Frontend Craft' },
-    { value: 'Golang & Node', label: 'Backend & REST APIs' },
-    { value: 'SQL & MongoDB', label: 'MariaDB · MySQL · MongoDB' },
-  ],
-
   resume: {
     badge: 'ATS-Ready CV · Updated',
     headline: 'Software Developer at Flattrade Broking Pvt. Ltd. · Full-Stack (Golang, Vue.js, React, Node.js)',
@@ -71,7 +65,7 @@ export const portfolioData = {
       {
         title: 'User-First Frontends',
         description: 'Crafting smooth, mobile-friendly experiences in Vue.js and React.',
-        tags: ['Vue.js', 'React', 'CSS3'],
+        tags: ['Vue.js', 'React', 'HTML5', 'CSS3'],
       },
       {
         title: 'Scalable APIs',

@@ -8,7 +8,7 @@ const TAB_DATA = [
   { id: 'stack', label: 'stack.go' },
 ];
 
-export function Hero({ personal, socials, highlights }) {
+export function Hero({ personal, socials }) {
   const [activeTab, setActiveTab] = useState('profile');
   const currentRole = useRotatingText(personal.roles, 2600);
   const [devWindowRef, isCardHovered] = useCardTilt(9);
@@ -18,28 +18,36 @@ export function Hero({ personal, socials, highlights }) {
       <div className="hero-backdrop" aria-hidden="true" />
 
       <div className="container hero-grid">
-        <div>
-          <div className="status-pill">
+        <div className="hero-content">
+          <div className="status-pill hero-enter" style={{ '--enter-delay': '40ms' }}>
             <span className="status-dot" aria-hidden="true" />
             <span>{personal.availability}</span>
           </div>
 
-          <p className="hero-greeting">&gt;_ Hello, I&apos;m</p>
+          <p className="hero-greeting hero-enter" style={{ '--enter-delay': '110ms' }}>
+            &gt;_ Hello, I&apos;m
+          </p>
 
-          <h1 className="hero-title">
+          <h1 className="hero-title hero-enter" style={{ '--enter-delay': '180ms' }}>
             <span className="gradient-text">{personal.name}</span>
           </h1>
 
-          <div className="hero-role-line" aria-live="polite">
+          <div
+            className="hero-role-line hero-enter"
+            style={{ '--enter-delay': '250ms' }}
+            aria-live="polite"
+          >
             <span key={currentRole} className="rotating-role">
               {currentRole}
             </span>
             <span className="caret" aria-hidden="true" />
           </div>
 
-          <p className="hero-summary">{personal.summary}</p>
+          <p className="hero-summary hero-enter" style={{ '--enter-delay': '320ms' }}>
+            {personal.summary}
+          </p>
 
-          <div className="hero-cta-row">
+          <div className="hero-cta-row hero-enter" style={{ '--enter-delay': '390ms' }}>
             <button
               type="button"
               className="btn btn-primary"
@@ -66,18 +74,9 @@ export function Hero({ personal, socials, highlights }) {
 
             <SocialLinks socials={socials} />
           </div>
-
-          <div className="stats-strip">
-            {highlights.map((item) => (
-              <div key={item.label} className="stat-card">
-                <div className="stat-value">{item.value}</div>
-                <div className="stat-label">{item.label}</div>
-              </div>
-            ))}
-          </div>
         </div>
 
-        <div className="dev-window-stage">
+        <div className="dev-window-stage hero-enter-card">
           <aside
             ref={devWindowRef}
             className={`dev-window${isCardHovered ? ' is-hovered' : ''}`}

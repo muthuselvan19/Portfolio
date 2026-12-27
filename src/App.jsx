@@ -9,11 +9,12 @@ import { Experience } from './components/Experience';
 import { Resume } from './components/Resume';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { ArrowUp } from 'lucide-react';
 import {
   scrollToSection,
   useActiveSection,
   useCardSpotlight,
-  useScrollProgress,
+  useScrollMotion,
 } from './hooks/usePortfolioEffects';
 
 const SECTION_IDS = ['about', 'skills', 'projects', 'experience', 'resume', 'contact'];
@@ -27,7 +28,7 @@ export default function App() {
     }
   });
 
-  const scrollProgress = useScrollProgress();
+  const { isScrolled, pastHero, showBackToTop } = useScrollMotion();
   const activeSection = useActiveSection(SECTION_IDS);
   useCardSpotlight();
 
@@ -53,10 +54,12 @@ export default function App() {
     <>
       <Navbar
         name={portfolioData.personal.name}
+        role={portfolioData.personal.role}
         initials={portfolioData.personal.initials}
         theme={theme}
         activeSection={activeSection}
-        scrollProgress={scrollProgress}
+        isScrolled={isScrolled}
+        showRole={pastHero}
         onToggleTheme={toggleTheme}
       />
 
@@ -64,7 +67,6 @@ export default function App() {
         <Hero
           personal={portfolioData.personal}
           socials={portfolioData.socials}
-          highlights={portfolioData.highlights}
         />
         <About personal={portfolioData.personal} about={portfolioData.about} />
         <Skills skillGroups={portfolioData.skillGroups} />
@@ -75,6 +77,26 @@ export default function App() {
       </main>
 
       <Footer personal={portfolioData.personal} socials={portfolioData.socials} />
+
+      <button
+        type="button"
+        className={`scroll-top-fab ${showBackToTop ? 'is-visible' : ''}`}
+        onClick={(e) => scrollToSection('top', e)}
+        aria-label="Scroll back to top"
+        title="Back to top"
+      >
+        <svg className="scroll-top-ring" viewBox="0 0 44 44" aria-hidden="true">
+          <circle className="scroll-top-ring-track" cx="22" cy="22" r="19" />
+          <circle
+            className="scroll-top-ring-progress"
+            cx="22"
+            cy="22"
+            r="19"
+            pathLength="1"
+          />
+        </svg>
+        <ArrowUp size={17} />
+      </button>
     </>
   );
 }

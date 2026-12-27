@@ -4,7 +4,7 @@ import { useReveal } from '../hooks/usePortfolioEffects';
 
 export function Skills({ skillGroups }) {
   const [selectedGroup, setSelectedGroup] = useState('all');
-  const [activeSkill, setActiveSkill] = useState('Vue.js');
+  const [activeSkill, setActiveSkill] = useState('');
   const [ref, isVisible] = useReveal();
 
   const visibleGroups =

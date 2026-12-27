@@ -5,7 +5,7 @@ import { scrollToSection, useReveal } from '../hooks/usePortfolioEffects';
 const PILLAR_ICONS = [Layers, Code2, Cpu, Briefcase];
 
 export function About({ personal, about }) {
-  const [selectedPillar, setSelectedPillar] = useState(0);
+  const [selectedPillar, setSelectedPillar] = useState(null);
   const [ref, isVisible] = useReveal();
 
   return (
@@ -63,7 +63,7 @@ export function About({ personal, about }) {
                   key={pillar.title}
                   type="button"
                   className={`pillar-card ${isActive ? 'is-active' : ''}`}
-                  onClick={() => setSelectedPillar(index)}
+                  onClick={() => setSelectedPillar((prev) => (prev === index ? null : index))}
                   aria-pressed={isActive}
                 >
                   <div className="pillar-icon">

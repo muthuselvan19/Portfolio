@@ -8,7 +8,7 @@ const PROJECT_ICONS = {
 };
 
 export function Projects({ projects }) {
-  const [expandedId, setExpandedId] = useState(projects[0]?.id || '');
+  const [expandedId, setExpandedId] = useState('');
   const [ref, isVisible] = useReveal();
 
   const toggleProject = (id) => {
