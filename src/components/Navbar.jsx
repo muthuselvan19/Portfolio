@@ -99,7 +99,7 @@ export function Navbar({
               <button
                 key={item.id}
                 type="button"
-                className="mobile-drawer-link"
+                className={`mobile-drawer-link ${activeSection === item.id ? 'active' : ''}`}
                 onClick={(e) => handleNavigate(item.id, e)}
               >
                 {item.label}
@@ -107,8 +107,7 @@ export function Navbar({
             ))}
             <button
               type="button"
-              className="btn btn-primary"
-              style={{ marginTop: '8px' }}
+              className="btn btn-primary mobile-drawer-cta"
               onClick={(e) => handleNavigate('contact', e)}
             >
               Open to Hire

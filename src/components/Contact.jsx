@@ -140,7 +140,7 @@ export function Contact({ personal, socials }) {
               </a>
             </div>
 
-            <div className="contact-card">
+            <div className="contact-card contact-card-socials">
               <div className="contact-card-left">
                 <div>
                   <div className="contact-label">Social Profiles</div>
