@@ -126,31 +126,43 @@ export const portfolioData = {
 
   projects: [
     {
-      id: 'bus-booking-app',
-      title: 'Bus Booking App',
+      id: 'routeone',
+      number: '01',
+      category: 'Vue.js + Golang',
+      status: 'Live on Vercel',
+      title: 'RouteOne',
       icon: 'bus',
       description:
-        'A full-stack bus ticket booking application supporting route search, schedule viewing, seat selection, and booking management with a Vue.js frontend and Golang REST APIs.',
-      tech: ['Vue.js', 'Golang'],
+        'An intercity bus ticket booking application featuring a Vue 2, Vuetify 2, Vuex, and Vue Router frontend paired with a full Golang (Go) backend. Since no backend server is hosted yet, the live Vercel deployment runs standalone via localStorage.',
+      tech: ['Vue.js', 'Vuetify', 'Vuex', 'Vue Router', 'Golang'],
       highlights: [
-        'Frontend: Vue.js reactive UI',
-        'Backend: Golang REST APIs',
+        'Full Golang (Go) backend built successfully (currently not hosted — live UI runs standalone via localStorage with optional API mode)',
+        '1+2 Lower & Upper deck seat selection with female-only adjacent seat enforcement and reserved seats (L3, L4)',
+        'Built-in promo codes, UPI/Card/Net Banking checkout with live card preview, and refresh-safe state',
+        'Offline SVG QR boarding passes per seat, print support, automatic EXPIRED overlay, and one-click seat-releasing cancellation',
       ],
-      repoUrl: '', // TODO: Add Bus Booking App GitHub repo URL later
+      repoUrl: 'https://github.com/muthuselvan19/Bus-Booking-Project',
+      liveUrl: 'https://bus-booking-project-muthuselvan.vercel.app',
       accent: 'indigo',
     },
     {
       id: 'food-booking-app',
+      number: '02',
+      category: 'Full-Stack Web App',
+      status: 'In Progress',
+      statusTone: 'building',
       title: 'Food Booking App',
       icon: 'food',
       description:
         'A full-stack food ordering web application allowing users to browse menus, filter dishes, manage their cart, and place orders through React and a Node.js backend.',
       tech: ['React', 'Node.js'],
       highlights: [
-        'Frontend: React component UI',
-        'Backend: Node.js REST APIs',
+        'Browse menus and filter dishes with a responsive React component UI',
+        'Cart management and end-to-end order placement workflow',
+        'REST API integration powered by a Node.js backend',
       ],
       repoUrl: '', // TODO: Add Food Booking App GitHub repo URL later
+      liveUrl: '',
       accent: 'emerald',
     },
   ],

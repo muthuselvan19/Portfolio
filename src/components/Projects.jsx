@@ -1,5 +1,12 @@
-import { useState } from 'react';
-import { ArrowRight, Bus, ChevronDown, FolderGit2, Utensils } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Bus,
+  CheckCircle2,
+  ExternalLink,
+  FolderGit2,
+  Utensils,
+} from 'lucide-react';
 import { scrollToSection, useReveal } from '../hooks/usePortfolioEffects';
 
 const PROJECT_ICONS = {
@@ -7,13 +14,16 @@ const PROJECT_ICONS = {
   food: Utensils,
 };
 
-export function Projects({ projects }) {
-  const [expandedId, setExpandedId] = useState('');
-  const [ref, isVisible] = useReveal();
+function formatHost(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+}
 
-  const toggleProject = (id) => {
-    setExpandedId((prev) => (prev === id ? '' : id));
-  };
+export function Projects({ projects }) {
+  const [ref, isVisible] = useReveal();
 
   return (
     <section id="projects" className="section">
@@ -22,52 +32,107 @@ export function Projects({ projects }) {
           <span className="section-eyebrow">03 / Projects</span>
           <h2 className="section-title">Featured Projects</h2>
           <p className="section-subtitle">
-            Applications built with modern frontend and backend technologies. Click a card to explore its stack details.
+            Selected applications I&apos;ve built — explore the key highlights, tech stack, source code, and live deployments.
           </p>
         </div>
 
         <div className="projects-grid">
-          {projects.map((project) => {
+          {projects.map((project, index) => {
             const Icon = PROJECT_ICONS[project.icon] || Bus;
-            const isExpanded = expandedId === project.id;
+            const number = project.number || String(index + 1).padStart(2, '0');
+            const liveHost = project.liveUrl ? formatHost(project.liveUrl) : '';
 
             return (
               <article
                 key={project.id}
-                className={`project-card ${isExpanded ? 'is-active' : ''}`}
+                className="project-card"
+                data-accent={project.accent}
               >
-                <div className="project-simple-banner" data-accent={project.accent}>
-                  <div className="project-icon-badge" aria-hidden="true">
-                    <Icon size={24} />
+                <div className="project-stage" data-accent={project.accent}>
+                  <div className="project-stage-head">
+                    <span className="project-index-chip">
+                      <span>{number}</span>
+                      {project.category && (
+                        <>
+                          <span className="project-dot-sep" aria-hidden="true">·</span>
+                          <span>{project.category}</span>
+                        </>
+                      )}
+                    </span>
+
+                    {project.status && (
+                      <span
+                        className={`project-status-badge ${
+                          project.liveUrl
+                            ? 'is-live'
+                            : project.statusTone === 'building'
+                              ? 'is-building'
+                              : ''
+                        }`}
+                      >
+                        {(project.liveUrl || project.statusTone === 'building') && (
+                          <span
+                            className={`timeline-badge-dot ${
+                              project.statusTone === 'building' ? 'is-amber' : ''
+                            }`}
+                            aria-hidden="true"
+                          />
+                        )}
+                        {project.status}
+                      </span>
+                    )}
                   </div>
 
-                  {project.repoUrl && (
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="project-meta-badge project-repo-link"
+                  <div className="project-stage-hero">
+                    <div
+                      className="project-icon-badge"
+                      data-accent={project.accent}
+                      aria-hidden="true"
                     >
-                      <FolderGit2 size={14} />
-                      GitHub
-                    </a>
-                  )}
+                      <Icon size={24} />
+                    </div>
+
+                    <div className="project-stage-title-wrap">
+                      <h3>{project.title}</h3>
+                      {project.liveUrl && liveHost ? (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="project-domain-link"
+                        >
+                          <span>{liveHost}</span>
+                          <ArrowUpRight size={13} aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <span className="project-domain-muted">
+                          {project.category || 'Portfolio Project'}
+                        </span>
+                      )}
+                    </div>
+                  </div>
                 </div>
 
                 <div className="project-body">
-                  <h3>{project.title}</h3>
                   <p className="project-tagline">{project.description}</p>
 
-                  {isExpanded && project.highlights && (
-                    <ul className="project-highlights">
+                  {project.highlights && project.highlights.length > 0 && (
+                    <ul className="project-highlights-list">
                       {project.highlights.map((line) => (
-                        <li key={line}>{line}</li>
+                        <li key={line}>
+                          <CheckCircle2
+                            size={15}
+                            className="project-check-icon"
+                            aria-hidden="true"
+                          />
+                          <span>{line}</span>
+                        </li>
                       ))}
                     </ul>
                   )}
 
                   <div className="project-tools">
-                    <div className="project-tools-label">Tools Used</div>
+                    <div className="project-tools-label">Stack &amp; Tools</div>
                     <div className="project-tech">
                       {project.tech.map((item) => (
                         <span key={item} className="tech-chip">
@@ -77,22 +142,35 @@ export function Projects({ projects }) {
                     </div>
 
                     <div className="project-actions">
-                      <button
-                        type="button"
-                        className="btn btn-ghost project-toggle-btn"
-                        onClick={() => toggleProject(project.id)}
-                        aria-expanded={isExpanded}
-                      >
-                        <span>{isExpanded ? 'Hide Details' : 'View Stack Details'}</span>
-                        <ChevronDown
-                          size={15}
-                          className={`skill-chevron ${isExpanded ? 'is-open' : ''}`}
-                        />
-                      </button>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="btn btn-primary project-action-btn"
+                        >
+                          <ExternalLink size={15} />
+                          Live Demo
+                        </a>
+                      )}
+
+                      {project.repoUrl && (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="btn btn-secondary project-action-btn"
+                        >
+                          <FolderGit2 size={15} />
+                          GitHub
+                        </a>
+                      )}
 
                       <button
                         type="button"
-                        className="btn btn-ghost"
+                        className={`btn ${
+                          project.liveUrl || project.repoUrl ? 'btn-ghost' : 'btn-secondary'
+                        } project-action-btn project-ask-btn`}
                         onClick={(e) => scrollToSection('contact', e)}
                       >
                         <span>Ask About This</span>
