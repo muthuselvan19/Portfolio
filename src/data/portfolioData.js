@@ -142,7 +142,7 @@ export const portfolioData = {
         'Offline SVG QR boarding passes per seat, print support, automatic EXPIRED overlay, and one-click seat-releasing cancellation',
       ],
       repoUrl: 'https://github.com/muthuselvan19/Bus-Booking-Project',
-      liveUrl: 'https://bus-booking-project-muthuselvan.vercel.app',
+      liveUrl: 'https://route-one-bus.vercel.app',
       accent: 'indigo',
     },
     {
